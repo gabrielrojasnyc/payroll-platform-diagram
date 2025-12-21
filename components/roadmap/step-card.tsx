@@ -12,7 +12,7 @@ interface StepCardProps {
   onToggle: () => void
   onSelect: () => void
   getPhaseColor: (phase: string) => string
-  phases: Array<{ id: string; name: string }>
+  phases: readonly { id: string; name: string }[]
   showTechnicalDetails: boolean
   roadmapData: TechnicalStep[]
 }
