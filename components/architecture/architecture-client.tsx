@@ -150,7 +150,7 @@ interface DiagramSvgProps {
   showAllLabels: boolean
   onNodeClick: (id: string) => void
   transform?: string
-  svgRef?: React.RefObject<SVGSVGElement>
+  svgRef?: React.RefObject<SVGSVGElement | null>
   onWheel?: (e: React.WheelEvent<SVGSVGElement>) => void
   onMouseDown?: (e: React.MouseEvent<SVGSVGElement>) => void
   onMouseMove?: (e: React.MouseEvent<SVGSVGElement>) => void
