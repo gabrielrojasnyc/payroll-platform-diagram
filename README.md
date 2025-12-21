@@ -1,30 +1,51 @@
-# Payroll platform diagram
+# Payroll Platform Diagram
 
-*Automatically synced with your [v0.app](https://v0.app) deployments*
+A comprehensive diagram and documentation platform for payroll system architecture, processes, and calculations.
 
-[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com/gabriel-rojas-projects-82bf883f/v0-payroll-platform-diagram)
-[![Built with v0](https://img.shields.io/badge/Built%20with-v0.app-black?style=for-the-badge)](https://v0.app/chat/vGensPWzIRM)
+[![Deployed on GitHub Pages](https://img.shields.io/badge/Deployed%20on-GitHub%20Pages-181717?style=for-the-badge&logo=github)](https://gabrielrojasnyc.github.io/payroll-platform-diagram/)
 
 ## Overview
 
-This repository will stay in sync with your deployed chats on [v0.app](https://v0.app).
-Any changes you make to your deployed app will be automatically pushed to this repository from [v0.app](https://v0.app).
+This platform provides interactive visualizations and documentation for:
+- **Architecture Diagrams**: System architecture and component relationships
+- **Process Mapping**: Workflow visualizations and process timelines
+- **Pay Calculation**: Detailed breakdown of payroll calculations
+- **Agent Catalog**: AI agents and their roles in the system
+- **Ontology**: Data models and relationships
 
 ## Deployment
 
-Your project is live at:
+The project is live and hosted on GitHub Pages:
 
-**[https://vercel.com/gabriel-rojas-projects-82bf883f/v0-payroll-platform-diagram](https://vercel.com/gabriel-rojas-projects-82bf883f/v0-payroll-platform-diagram)**
+**[https://gabrielrojasnyc.github.io/payroll-platform-diagram/](https://gabrielrojasnyc.github.io/payroll-platform-diagram/)**
 
-## Build your app
+## Development
 
-Continue building your app on:
+### Getting Started
 
-**[https://v0.app/chat/vGensPWzIRM](https://v0.app/chat/vGensPWzIRM)**
+1. Install dependencies:
+```bash
+npm install
+```
+
+2. Run the development server:
+```bash
+npm run dev
+```
+
+3. Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### Build for Production
+
+Build the static site:
+```bash
+npm run build
+```
+
+The output will be in the `out` directory, ready for deployment.
 
 ## How It Works
 
-1. Create and modify your project using [v0.app](https://v0.app)
-2. Deploy your chats from the v0 interface
-3. Changes are automatically pushed to this repository
-4. Vercel deploys the latest version from this repository
+1. The project is built as a static Next.js site
+2. GitHub Actions automatically builds and deploys on every push to `main`
+3. The site is served via GitHub Pages at the repository URL
