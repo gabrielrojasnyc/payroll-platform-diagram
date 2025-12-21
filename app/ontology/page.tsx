@@ -18,6 +18,7 @@ import {
   Calculator,
 } from "lucide-react"
 import Link from "next/link"
+import { ThemeToggle } from "@/components/theme-toggle"
 
 interface Entity {
   id: string
@@ -446,21 +447,21 @@ export default function PayrollOntology() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
       {/* Header */}
-      <div className="bg-white border-b border-slate-200">
+      <div className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
         <div className="max-w-[1600px] mx-auto px-6 py-4">
           <div className="flex items-center justify-between mb-4">
             <div>
               <Link
                 href="/"
-                className="inline-flex items-center gap-2 text-sm text-slate-600 hover:text-slate-900 mb-2"
+                className="inline-flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 mb-2"
               >
                 <ArrowLeft className="w-4 h-4" />
                 Back to Roadmap
               </Link>
-              <h1 className="text-2xl font-semibold text-gray-900 mb-1">Payroll Entity Ontology</h1>
-              <p className="text-sm text-gray-600">
+              <h1 className="text-2xl font-semibold text-gray-900 dark:text-white mb-1">Payroll Entity Ontology</h1>
+              <p className="text-sm text-gray-600 dark:text-gray-400">
                 Semantic network graph showing payroll calculation flow from employee data to net pay
               </p>
             </div>
@@ -471,36 +472,37 @@ export default function PayrollOntology() {
                 onClick={() => setShowEdgeLabels(!showEdgeLabels)}
                 className={`px-4 py-2 text-sm font-medium rounded-lg border transition-colors ${
                   showEdgeLabels
-                    ? "bg-slate-900 text-white border-slate-900"
-                    : "bg-white text-slate-700 border-slate-300 hover:bg-slate-50"
+                    ? "bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 border-slate-900 dark:border-slate-100"
+                    : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-700"
                 }`}
               >
                 {showEdgeLabels ? "Hide" : "Show"} Labels
               </button>
               <button
                 onClick={() => setShowAllRelationships(!showAllRelationships)}
-                className="px-4 py-2 bg-white text-slate-700 border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors text-sm font-medium"
+                className="px-4 py-2 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-600 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors text-sm font-medium"
               >
                 {showAllRelationships ? "Single Employee" : "All Employees"}
               </button>
-              <button className="px-4 py-2 bg-slate-900 text-white rounded-lg hover:bg-slate-800 transition-colors text-sm font-medium">
+              <button className="px-4 py-2 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 rounded-lg hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors text-sm font-medium">
                 Export {entities.length} entities
               </button>
+              <ThemeToggle />
             </div>
           </div>
 
           {/* Filter Bar */}
           <div className="flex items-center gap-3 pb-2">
             <div className="flex items-center gap-2">
-              <Filter className="w-4 h-4 text-slate-600" />
-              <span className="text-sm font-medium text-slate-700">Filter:</span>
+              <Filter className="w-4 h-4 text-slate-600 dark:text-slate-400" />
+              <span className="text-sm font-medium text-slate-700 dark:text-slate-300">Filter:</span>
             </div>
             <button
               onClick={() => setSelectedEntityType(null)}
               className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors ${
                 selectedEntityType === null
-                  ? "bg-slate-900 text-white"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  ? "bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900"
+                  : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
               }`}
             >
               All Entities
@@ -514,8 +516,8 @@ export default function PayrollOntology() {
                   onClick={() => setSelectedEntityType(type)}
                   className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors flex items-center gap-1.5 ${
                     selectedEntityType === type
-                      ? "bg-slate-900 text-white"
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                      ? "bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900"
+                      : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
                   }`}
                 >
                   <Icon className="w-3 h-3" />
@@ -532,8 +534,8 @@ export default function PayrollOntology() {
         <div className="flex gap-6">
           {/* Sidebar */}
           <div className="w-64 flex-shrink-0 space-y-4">
-            <Card className="p-4">
-              <h3 className="text-sm font-semibold text-slate-900 mb-3">Employees</h3>
+            <Card className="p-4 dark:bg-slate-900 dark:border-slate-700">
+              <h3 className="text-sm font-semibold text-slate-900 dark:text-white mb-3">Employees</h3>
               <div className="space-y-2">
                 {employees.map((emp) => (
                   <button
@@ -544,41 +546,41 @@ export default function PayrollOntology() {
                     }}
                     className={`w-full text-left px-3 py-2 rounded-lg text-xs transition-colors ${
                       selectedEmployee === emp.id && !showAllRelationships
-                        ? "bg-blue-50 text-blue-900 font-medium"
-                        : "text-slate-700 hover:bg-slate-50"
+                        ? "bg-blue-50 dark:bg-blue-900/30 text-blue-900 dark:text-blue-100 font-medium"
+                        : "text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
                     }`}
                   >
                     <div className="font-medium">{emp.name}</div>
-                    <div className="text-[10px] text-slate-500">{emp.department}</div>
+                    <div className="text-[10px] text-slate-500 dark:text-slate-400">{emp.department}</div>
                   </button>
                 ))}
               </div>
             </Card>
 
-            <Card className="p-4">
-              <h3 className="text-sm font-semibold text-slate-900 mb-3">Layer Groups</h3>
+            <Card className="p-4 dark:bg-slate-900 dark:border-slate-700">
+              <h3 className="text-sm font-semibold text-slate-900 dark:text-white mb-3">Layer Groups</h3>
               <div className="space-y-2 text-xs">
-                <div className="flex items-center gap-2 p-2 rounded bg-blue-50">
+                <div className="flex items-center gap-2 p-2 rounded bg-blue-50 dark:bg-blue-900/30">
                   <div className="w-3 h-3 rounded-full bg-blue-500"></div>
-                  <span className="text-slate-700 font-medium">Input Layer</span>
+                  <span className="text-slate-700 dark:text-slate-300 font-medium">Input Layer</span>
                 </div>
-                <div className="flex items-center gap-2 p-2 rounded bg-amber-50">
+                <div className="flex items-center gap-2 p-2 rounded bg-amber-50 dark:bg-amber-900/30">
                   <div className="w-3 h-3 rounded-full bg-amber-500"></div>
-                  <span className="text-slate-700 font-medium">Processing Layer</span>
+                  <span className="text-slate-700 dark:text-slate-300 font-medium">Processing Layer</span>
                 </div>
-                <div className="flex items-center gap-2 p-2 rounded bg-green-50">
+                <div className="flex items-center gap-2 p-2 rounded bg-green-50 dark:bg-green-900/30">
                   <div className="w-3 h-3 rounded-full bg-green-600"></div>
-                  <span className="text-slate-700 font-medium">Output Layer</span>
+                  <span className="text-slate-700 dark:text-slate-300 font-medium">Output Layer</span>
                 </div>
               </div>
             </Card>
 
-            <Card className="p-4">
-              <h3 className="text-sm font-semibold text-slate-900 mb-3 flex items-center justify-between">
+            <Card className="p-4 dark:bg-slate-900 dark:border-slate-700">
+              <h3 className="text-sm font-semibold text-slate-900 dark:text-white mb-3 flex items-center justify-between">
                 Graph Stats
                 <button
                   onClick={() => setSelectedNode(null)}
-                  className="text-xs text-slate-500 hover:text-slate-700 p-1"
+                  className="text-xs text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 p-1"
                 >
                   <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -587,25 +589,25 @@ export default function PayrollOntology() {
               </h3>
               <div className="space-y-2 text-xs">
                 <div className="flex justify-between">
-                  <span className="text-slate-600">Nodes:</span>
-                  <span className="font-medium text-slate-900">{filteredEntities.length}</span>
+                  <span className="text-slate-600 dark:text-slate-400">Nodes:</span>
+                  <span className="font-medium text-slate-900 dark:text-white">{filteredEntities.length}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-600">Relationships:</span>
-                  <span className="font-medium text-slate-900">{filteredRelationships.length}</span>
+                  <span className="text-slate-600 dark:text-slate-400">Relationships:</span>
+                  <span className="font-medium text-slate-900 dark:text-white">{filteredRelationships.length}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-600">Employees:</span>
-                  <span className="font-medium text-slate-900">{showAllRelationships ? 5 : 1}</span>
+                  <span className="text-slate-600 dark:text-slate-400">Employees:</span>
+                  <span className="font-medium text-slate-900 dark:text-white">{showAllRelationships ? 5 : 1}</span>
                 </div>
               </div>
             </Card>
 
             {selectedNode && (
-              <Card className="p-5">
+              <Card className="p-5 dark:bg-slate-900 dark:border-slate-700">
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-base font-semibold text-slate-900">Entity Details</h3>
-                  <button onClick={() => setSelectedNode(null)} className="text-slate-400 hover:text-slate-600 p-1">
+                  <h3 className="text-base font-semibold text-slate-900 dark:text-white">Entity Details</h3>
+                  <button onClick={() => setSelectedNode(null)} className="text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 p-1">
                     <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                     </svg>
@@ -629,7 +631,7 @@ export default function PayrollOntology() {
 
                   return (
                     <div className="space-y-4">
-                      <div className="flex items-start gap-3 pb-4 border-b border-slate-200">
+                      <div className="flex items-start gap-3 pb-4 border-b border-slate-200 dark:border-slate-700">
                         <div
                           className="w-12 h-12 rounded-lg flex items-center justify-center text-white"
                           style={{ backgroundColor: entity.color }}
@@ -637,17 +639,17 @@ export default function PayrollOntology() {
                           {React.createElement(config.icon, { className: "w-6 h-6" })}
                         </div>
                         <div className="flex-1">
-                          <h4 className="font-semibold text-slate-900 text-base">{entity.label}</h4>
-                          <p className="text-sm text-slate-600 capitalize mt-0.5">
+                          <h4 className="font-semibold text-slate-900 dark:text-white text-base">{entity.label}</h4>
+                          <p className="text-sm text-slate-600 dark:text-slate-400 capitalize mt-0.5">
                             {entity.type.replace(/([A-Z])/g, " $1").trim()}
                           </p>
                           <span
                             className={`inline-block px-2 py-0.5 rounded text-[10px] font-medium mt-2 ${
                               entity.group === "input"
-                                ? "bg-blue-100 text-blue-700"
+                                ? "bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300"
                                 : entity.group === "processing"
-                                  ? "bg-amber-100 text-amber-700"
-                                  : "bg-green-100 text-green-700"
+                                  ? "bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300"
+                                  : "bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300"
                             }`}
                           >
                             {entity.group.toUpperCase()} LAYER
@@ -657,16 +659,16 @@ export default function PayrollOntology() {
 
                       {entity.data && Object.keys(entity.data).length > 0 && (
                         <div>
-                          <h5 className="text-xs font-semibold text-slate-700 uppercase tracking-wide mb-2">
+                          <h5 className="text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wide mb-2">
                             Attributes
                           </h5>
                           <div className="space-y-2">
                             {Object.entries(entity.data).map(([key, value]) => (
                               <div key={key} className="flex justify-between text-sm">
-                                <span className="text-slate-600 capitalize">
+                                <span className="text-slate-600 dark:text-slate-400 capitalize">
                                   {key.replace(/([A-Z])/g, " $1").trim()}:
                                 </span>
-                                <span className="font-medium text-slate-900">{String(value)}</span>
+                                <span className="font-medium text-slate-900 dark:text-white">{String(value)}</span>
                               </div>
                             ))}
                           </div>
@@ -675,7 +677,7 @@ export default function PayrollOntology() {
 
                       {connectedEntities.length > 0 && (
                         <div>
-                          <h5 className="text-xs font-semibold text-slate-700 uppercase tracking-wide mb-3">
+                          <h5 className="text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wide mb-3">
                             Relationships ({connectedEntities.length})
                           </h5>
                           <div className="space-y-2 max-h-64 overflow-y-auto">
@@ -685,7 +687,7 @@ export default function PayrollOntology() {
                               return (
                                 <div
                                   key={idx}
-                                  className="flex items-center gap-2 p-2 rounded-lg bg-slate-50 hover:bg-slate-100 cursor-pointer transition-colors"
+                                  className="flex items-center gap-2 p-2 rounded-lg bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer transition-colors"
                                   onClick={() => setSelectedNode(conn.entity!.id)}
                                 >
                                   <div
@@ -695,8 +697,8 @@ export default function PayrollOntology() {
                                     {React.createElement(connConfig.icon, { className: "w-4 h-4" })}
                                   </div>
                                   <div className="flex-1 min-w-0">
-                                    <p className="text-sm font-medium text-slate-900 truncate">{conn.entity.label}</p>
-                                    <p className="text-[10px] text-slate-500">
+                                    <p className="text-sm font-medium text-slate-900 dark:text-white truncate">{conn.entity.label}</p>
+                                    <p className="text-[10px] text-slate-500 dark:text-slate-400">
                                       {conn.direction === "outgoing" ? "→" : "←"} {conn.relationship}
                                     </p>
                                   </div>
@@ -715,25 +717,25 @@ export default function PayrollOntology() {
 
           {/* Main Graph Canvas */}
           <div className="flex-1">
-            <Card className="p-0 overflow-hidden">
-              <div className="bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between">
+            <Card className="p-0 overflow-hidden dark:bg-slate-900 dark:border-slate-700">
+              <div className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700 px-4 py-3 flex items-center justify-between">
                 <div className="flex items-center gap-4">
-                  <Maximize2 className="w-4 h-4 text-slate-400" />
-                  <span className="text-xs text-slate-600">
+                  <Maximize2 className="w-4 h-4 text-slate-400 dark:text-slate-500" />
+                  <span className="text-xs text-slate-600 dark:text-slate-400">
                     Click nodes for details • Drag to reposition • Labeled relationships show data flow
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => setZoom(Math.max(0.5, zoom - 0.1))}
-                    className="px-2 py-1 text-xs text-slate-600 hover:bg-slate-100 rounded transition-colors"
+                    className="px-2 py-1 text-xs text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition-colors"
                   >
                     -
                   </button>
-                  <span className="text-xs text-slate-600 w-12 text-center">{Math.round(zoom * 100)}%</span>
+                  <span className="text-xs text-slate-600 dark:text-slate-400 w-12 text-center">{Math.round(zoom * 100)}%</span>
                   <button
                     onClick={() => setZoom(Math.min(2, zoom + 0.1))}
-                    className="px-2 py-1 text-xs text-slate-600 hover:bg-slate-100 rounded transition-colors"
+                    className="px-2 py-1 text-xs text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition-colors"
                   >
                     +
                   </button>
@@ -742,7 +744,7 @@ export default function PayrollOntology() {
 
               <div
                 ref={canvasRef}
-                className="relative bg-gradient-to-br from-slate-50 to-slate-100"
+                className="relative bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800"
                 style={{ height: "800px", overflow: "hidden" }}
                 onMouseMove={handleMouseMove}
                 onMouseUp={handleMouseUp}
@@ -764,6 +766,17 @@ export default function PayrollOntology() {
                       refY="4"
                       orient="auto"
                       fill="#64748b"
+                    >
+                      <polygon points="0 0, 10 4, 0 8" />
+                    </marker>
+                    <marker
+                      id="arrowhead-dark"
+                      markerWidth="10"
+                      markerHeight="8"
+                      refX="9"
+                      refY="4"
+                      orient="auto"
+                      fill="#94a3b8"
                     >
                       <polygon points="0 0, 10 4, 0 8" />
                     </marker>
@@ -822,8 +835,8 @@ export default function PayrollOntology() {
                             y2={toPos.y}
                             stroke={isHighlighted ? "#3b82f6" : "#94a3b8"}
                             strokeWidth={isHighlighted ? "3" : "2"}
-                            markerEnd="url(#arrowhead)"
-                            opacity={isHighlighted ? 0.9 : 0.4}
+                            markerEnd={isHighlighted ? "url(#arrowhead)" : "url(#arrowhead-dark)"}
+                            opacity={isHighlighted ? 0.9 : 0.5}
                             style={{
                               transition: "all 0.2s ease-out",
                             }}
@@ -839,13 +852,17 @@ export default function PayrollOntology() {
                                 stroke="#e2e8f0"
                                 strokeWidth="1"
                                 rx="4"
-                                opacity={isHighlighted ? 1 : 0.8}
+                                opacity={isHighlighted ? 1 : 0.9}
+                                style={{
+                                  fill: "var(--color-card)",
+                                  stroke: "var(--color-border)",
+                                }}
                               />
                               <text
                                 x={midX}
                                 y={midY + 4}
                                 textAnchor="middle"
-                                className="text-[10px] fill-slate-700 font-medium"
+                                className="text-[10px] fill-slate-700 dark:fill-slate-300 font-medium"
                                 style={{ pointerEvents: "none", userSelect: "none" }}
                               >
                                 {rel.label}
@@ -918,12 +935,16 @@ export default function PayrollOntology() {
                                 rx="8"
                                 filter="url(#strongShadow)"
                                 opacity="0.98"
+                                style={{
+                                  fill: "var(--color-card)",
+                                  stroke: isSelected ? "#2563eb" : "var(--color-border)",
+                                }}
                               />
                               <text
                                 x={pos.x}
                                 y={pos.y + size / 2 + 32}
                                 textAnchor="middle"
-                                className="text-sm font-bold fill-slate-900"
+                                className="text-sm font-bold fill-slate-900 dark:fill-white"
                                 style={{ pointerEvents: "none", userSelect: "none" }}
                               >
                                 {entity.label.length > 22 ? entity.label.substring(0, 22) + "..." : entity.label}
@@ -932,7 +953,7 @@ export default function PayrollOntology() {
                                 x={pos.x}
                                 y={pos.y + size / 2 + 50}
                                 textAnchor="middle"
-                                className="text-xs fill-slate-600 capitalize"
+                                className="text-xs fill-slate-600 dark:fill-slate-400 capitalize"
                                 style={{ pointerEvents: "none", userSelect: "none" }}
                               >
                                 {entity.type.replace(/([A-Z])/g, " $1").trim()}
@@ -946,9 +967,9 @@ export default function PayrollOntology() {
                 </svg>
 
                 {!selectedNode && (
-                  <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-sm rounded-lg shadow-lg px-4 py-3 border border-slate-200">
-                    <p className="text-xs text-slate-700 font-medium mb-2">Semantic Ontology:</p>
-                    <ul className="text-xs text-slate-600 space-y-1">
+                  <div className="absolute top-4 left-4 bg-white/95 dark:bg-slate-800/95 backdrop-blur-sm rounded-lg shadow-lg px-4 py-3 border border-slate-200 dark:border-slate-700">
+                    <p className="text-xs text-slate-700 dark:text-slate-300 font-medium mb-2">Semantic Ontology:</p>
+                    <ul className="text-xs text-slate-600 dark:text-slate-400 space-y-1">
                       <li>• Relationships show data flow</li>
                       <li>• Nodes grouped by layer</li>
                       <li>• Click nodes for details</li>

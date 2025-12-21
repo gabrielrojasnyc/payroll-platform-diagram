@@ -1,12 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  typescript: {
-    ignoreBuildErrors: true,
-  },
+  output: 'export',
   images: {
     unoptimized: true,
   },
- 
+  basePath: process.env.NODE_ENV === 'production' ? '/payroll-platform-diagram' : '',
+  assetPrefix: process.env.NODE_ENV === 'production' ? '/payroll-platform-diagram' : '',
 }
 
 export default nextConfig
